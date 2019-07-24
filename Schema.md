@@ -1,0 +1,84 @@
+### Users
+
+| Column Name     | Data     | Details                   |
+|-----------------|----------|---------------------------|
+| id              | integer  | primary key, not null     |
+| username        | string   | indexed, unique, not null |
+| email           | string   | indexed, unique, not null |
+| password_digest | string   | not null, not null        |
+| session_token   | string   | not null, indexed, unique |
+
+Standard user. password_digest is BCrypt hashed+salted password
+User belongs to many workspaces/channels
+User has many ChannelPermissions
+User has many WorkspacePermissions
+
+### Messages
+
+| Column Name       | Data    | Details               |
+|-------------------|---------|-----------------------|
+| id                | integer | primary key, not null |
+| sender_id         | integer | indexed, not null     |
+| receiver_id       | integer | indexed               |
+| channel_id        | integer | indexed               |
+| parent_message_id | integer | indexed               |
+| body              | text    | not null              |
+
+sender_id is user sending the message
+receiver_id is user receiving the message (for PMs)
+parent_message_id is parent message (for threads)
+Message belongs to single channel
+
+### Channels
+
+| Column Name  | Data    | Details               |
+|--------------|---------|-----------------------|
+| id           | integer | primary key, not null |
+| title        | string  | not null              |
+| workspace_id | integer | not null, indexed     |
+
+Channels belong to a single workspace
+
+### Workspaces
+| Column Name  | Data    | Details               |
+|--------------|---------|-----------------------|
+| id           | integer | primary key, not null |
+| title        | string  | not null              |
+
+Workspaces have many channels and users.
+
+### ChannelPermissions
+| Column Name      | Data    | Details               |
+|------------------|---------|-----------------------|
+| id               | integer | primary key, not null |
+| user_id          | integer | indexed, not null     |
+| channel_id       | integer | indexed, not null     |
+| permission_level | integer | indexed, not null     |
+
+### WorkspacePermissions
+
+| Column Name      | Data    | Details               |
+|------------------|---------|-----------------------|
+| id               | integer | primary key, not null |
+| user_id          | integer | indexed, not null     |
+| workspace_id     | integer | indexed, not null     |
+| permission_level | integer | indexed, not null     |
+
+permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
+
+### ChannelMemberships
+
+| Column Name | Data    | Details               |
+|-------------|---------|-----------------------|
+| id          | integer | primary key, not null |
+| user_id     | integer | indexed, not null     |
+| channel_id  | integer | indexed, not null     |
+
+### WorkspaceMemberships
+
+| Column Name  | Data    | Details               |
+|--------------|---------|-----------------------|
+| id           | integer | primary key, not null |
+| user_id      | integer | indexed, not null     |
+| workspace_id | integer | indexed, not null     |
+
