@@ -52,6 +52,7 @@ Workspaces have many channels and users.
 | user_id          | integer | indexed, not null     |
 | channel_id       | integer | indexed, not null     |
 | permission_level | integer | indexed, not null     |
+permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
 
 ### WorkspacePermissions
 
@@ -63,6 +64,7 @@ Workspaces have many channels and users.
 | permission_level | integer | indexed, not null     |
 
 permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
+if no permission exists for a user and a channel, channel doesn't show up for the user
 
 ### ChannelMemberships
 
