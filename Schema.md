@@ -19,13 +19,11 @@ User has many WorkspacePermissions
 |-------------------|---------|-----------------------|
 | id                | integer | primary key, not null |
 | sender_id         | integer | indexed, not null     |
-| receiver_id       | integer | indexed               |
-| channel_id        | integer | indexed               |
+| channel_id        | integer | indexed, not null     |
 | parent_message_id | integer | indexed               |
 | body              | text    | not null              |
 
 sender_id is user sending the message
-receiver_id is user receiving the message (for PMs)
 parent_message_id is parent message (for threads)
 Message belongs to single channel
 
