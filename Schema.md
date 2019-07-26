@@ -9,8 +9,11 @@
 | session_token   | string   | not null, indexed, unique |
 
 Standard user. password_digest is BCrypt hashed+salted password
+
 User belongs to many workspaces/channels
+
 User has many ChannelPermissions
+
 User has many WorkspacePermissions
 
 ### Messages
