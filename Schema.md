@@ -8,13 +8,10 @@
 | password_digest | string   | not null, not null        |
 | session_token   | string   | not null, indexed, unique |
 
-Standard user. password_digest is BCrypt hashed+salted password
-
-User belongs to many workspaces/channels
-
-User has many ChannelPermissions
-
-User has many WorkspacePermissions
+* Standard user. password_digest is BCrypt hashed+salted password
+* User belongs to many workspaces/channels
+* User has many ChannelPermissions
+* User has many WorkspacePermissions
 
 ### Messages
 
@@ -26,9 +23,9 @@ User has many WorkspacePermissions
 | parent_message_id | integer | indexed               |
 | body              | text    | not null              |
 
-sender_id is user sending the message
-parent_message_id is parent message (for threads)
-Message belongs to single channel
+* sender_id is user sending the message
+* parent_message_id is parent message (for threads)
+* Message belongs to single channel
 
 ### Channels
 
@@ -38,7 +35,7 @@ Message belongs to single channel
 | title        | string  | not null              |
 | workspace_id | integer | not null, indexed     |
 
-Channels belong to a single workspace
+* Channels belong to a single workspace
 
 ### Workspaces
 | Column Name  | Data    | Details               |
@@ -46,7 +43,7 @@ Channels belong to a single workspace
 | id           | integer | primary key, not null |
 | title        | string  | not null              |
 
-Workspaces have many channels and users.
+* Workspaces have many channels and users.
 
 ### ChannelPermissions
 | Column Name      | Data    | Details               |
@@ -56,8 +53,8 @@ Workspaces have many channels and users.
 | channel_id       | integer | indexed, not null     |
 | permission_level | integer | indexed, not null     |
 
-permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
-if no permission exists for a user and a channel, channel doesn't show up for the user
+* permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
+* if no permission exists for a user and a channel, channel doesn't show up for the user
 
 ### WorkspacePermissions
 
@@ -68,7 +65,7 @@ if no permission exists for a user and a channel, channel doesn't show up for th
 | workspace_id     | integer | indexed, not null     |
 | permission_level | integer | indexed, not null     |
 
-permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
+* permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
 
 ### ChannelMemberships
 
