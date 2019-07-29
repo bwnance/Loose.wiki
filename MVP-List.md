@@ -28,7 +28,7 @@ Loose is a clone of the chat app, [Slack](https://slack.com/) (wait, really?) It
    * Workspace admins can assign workspace permissions to other users
    * Channel mods can assign channel permissions to other users
 
-## 6. Workspaces -- 8/6/2019 (1 day)
+## 6. Workspaces -- 8/6/2019 (1 day) (BONUS)
    * Any logged in user can create new workspaces
 
 ## 7. Production ReadMe -- 8/7/2019 (0.5 days)
