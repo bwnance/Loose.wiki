@@ -59,11 +59,11 @@
 | id               | integer | primary key, not null |
 | user_id          | integer | indexed, not null     |
 | channel_id       | integer | indexed, not null     |
-| permission_level | integer | indexed, not null     |
+| permission_level | string | indexed, not null     |
 | created_at      | datetime | not null                  |
 | updated_at      | datetime | not null                  |
 
-* permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
+* permission_level is a string -- USER or MOD
 * if no permission exists for a user and a channel, channel doesn't show up for the user
 
 ### WorkspacePermissions
@@ -73,11 +73,11 @@
 | id               | integer | primary key, not null |
 | user_id          | integer | indexed, not null     |
 | workspace_id     | integer | indexed, not null     |
-| permission_level | integer | indexed, not null     |
+| permission_level | string | indexed, not null     |
 | created_at      | datetime | not null                  |
 | updated_at      | datetime | not null                  |
 
-* permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
+* permission_level is a string, USER, MOD, or ADMIN, a lack of a permission for a workspace means a user doesn't belong
 
 ### ChannelMemberships
 
