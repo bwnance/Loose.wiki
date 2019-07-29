@@ -5,20 +5,17 @@
           id: 1,
           username: "bwnance",
           messages: [10,11],
-          channel_permissions: {
-            1: "ADMIN",
-            2: "ADMIN"
-          }
+          user_channel_ids: [],
+          mod_channel_ids: [1,2]
         },
         2: {
           id: 2,
           username: "alvin",
           messages: [20,21,22],
-          permission_ids: [3,4]
-          channel_permissions: {
-            1: "USER",
-            2: "MOD"
-          }
+          permission_ids: [3,4],
+          user_channel_ids: [1],
+          mod_channel_ids: [2],
+         
         }
       },
       "messages": {
@@ -52,7 +49,19 @@
           channel_id: 1,
           sender_id: 2,
           body: "Hellooooo World!"
-        }
+        },
+        101: {
+          id: 101,
+          channel_id: 3,
+          sender_id: 1,
+          body: "Hey Alvin, this is a PM!"
+        },
+        201: {
+          id: 101,
+          channel_id: 3,
+          sender_id: 2,
+          body: "Wow Brandon, great job!"
+        },
       },
       "channels": {
         1: {
@@ -62,6 +71,10 @@
         2: {
           id: 2,
           title: "feedback",
+        }
+        3: {
+          id: 3,
+          title: "Brandon-Alvin",
         }
       }
     }
