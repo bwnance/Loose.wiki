@@ -7,6 +7,8 @@
 
 ### Users
 * `GET /api/users` - returns user info, for messages and finding users
+* `POST /api/users` - create a new user
+
 ### session
 * `POST /api/session` - login
 * `DELETE /api/session` - logout
@@ -21,14 +23,17 @@
 * `POST /api/workspaces/:workspace_id/channels` - make new channel in a workspace
 * `PATCH /api/channels/:channel_id` edit a channel
 * `DELETE /api/channels/:channel_id` - delete a channel
+* `POST /api/channels/:channel_id/add_user` - add a user to the channel
+
 
 ### Workspaces
 * `GET /api/workspaces/:workspace_id` - get workspace by id
 * `POST /api/workspaces/:workspace_id` - create workspace
 * `PATCH /api/workspaces/:workspace_id` - edit workspace
 * `DELETE /api/workspaces/:workspace_id` - delete workspace
+* `POST /api/workspaces/:workspace_id/add_user` - add a user to the workspace
 
 
 
 TBD:
-backend routes for permissions?
+backend routes for changing permissions?
