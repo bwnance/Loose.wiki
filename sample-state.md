@@ -66,16 +66,22 @@
       "channels": {
         1: {
           id: 1,
-          title: "general"
+          title: "general",
+          member_ids: [1,2]
         },
         2: {
           id: 2,
           title: "feedback",
+          member_ids: [1,2]
         }
-        3: {
-          id: 3,
-          title: "Brandon-Alvin",
-        }
+      },
+      "dms": {
+      1: {
+        id: 1,
+        title: "alvin_brandon", // for internal use only -- DM title will be determined client-side
+                               // channel title is all the users of a DM minus the current user.
+        member_ids: [1,2],
+      }
       }
     }
    }
