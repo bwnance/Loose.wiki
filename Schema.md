@@ -7,6 +7,8 @@
 | email           | string   | indexed, unique, not null |
 | password_digest | string   | not null, not null        |
 | session_token   | string   | not null, indexed, unique |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
 * password_digest is BCrypt hashed+salted password
 * User belongs to many workspaces/channels
@@ -22,6 +24,8 @@
 | channel_id        | integer | indexed, not null     |
 | parent_message_id | integer | indexed               |
 | body              | text    | not null              |
+| created_at        | datetime| not null              |
+| updated_at        | datetime| not null              |
 
 * sender_id is user sending the message
 * parent_message_id is parent message (for threads)
@@ -34,6 +38,8 @@
 | id           | integer | primary key, not null |
 | title        | string  | not null              |
 | workspace_id | integer | not null, indexed     |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
 * Channels belong to a single workspace
 
@@ -42,6 +48,8 @@
 |--------------|---------|-----------------------|
 | id           | integer | primary key, not null |
 | title        | string  | not null              |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
 * Workspaces have many channels and users.
 
@@ -52,6 +60,8 @@
 | user_id          | integer | indexed, not null     |
 | channel_id       | integer | indexed, not null     |
 | permission_level | integer | indexed, not null     |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
 * permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
 * if no permission exists for a user and a channel, channel doesn't show up for the user
@@ -64,6 +74,8 @@
 | user_id          | integer | indexed, not null     |
 | workspace_id     | integer | indexed, not null     |
 | permission_level | integer | indexed, not null     |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
 * permission_level is an integer (0 is standard, 1 is mod, 2 is admin)
 
@@ -74,6 +86,8 @@
 | id          | integer | primary key, not null |
 | user_id     | integer | indexed, not null     |
 | channel_id  | integer | indexed, not null     |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
 ### WorkspaceMemberships
 
@@ -82,4 +96,6 @@
 | id           | integer | primary key, not null |
 | user_id      | integer | indexed, not null     |
 | workspace_id | integer | indexed, not null     |
+| created_at      | datetime | not null                  |
+| updated_at      | datetime | not null                  |
 
