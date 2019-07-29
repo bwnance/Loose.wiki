@@ -5,10 +5,10 @@ Loose is a clone of the chat app, [Slack](https://slack.com/) (wait, really?) It
 
 
 
-## Hosting on Heroku -- 7/30/2019 (1 day)
+## Hosting on Heroku -- 7/30/2019 (0.5 days)
    * Host it on Heroku.
 
-## Auth/login, user creation, and auth/protected routes -- 7/31/2019 - 8/1/2019 (1.5 days)
+## Auth/login, user creation, and auth/protected routes -- 7/30/2019 - 8/1/2019 (1.5 days)
    * Users can create accounts and log in
    * Logged in users see a lists of channels
    * Users can only view channels for which they have permissions
