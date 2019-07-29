@@ -25,6 +25,13 @@
 * `DELETE /api/channels/:channel_id` - delete a channel
 * `POST /api/channels/:channel_id/add_user` - add a user to the channel
 
+### DMs
+* `GET /api/workspaces/:workspace_id/dms` - get all dms in a workspace // should get all the current_users' dms?
+* `POST /api/workspaces/:workspace_id/dms` - make new dms in a workspace
+* `PATCH /api/dms/:dm_id` edit a dm
+* `DELETE /api/dms/:dm_id` - delete a dm
+* `POST /api/dms/:dm_id/add_user` - add a user to the dm
+
 
 ### Workspaces
 * `GET /api/workspaces/:workspace_id` - get workspace by id
