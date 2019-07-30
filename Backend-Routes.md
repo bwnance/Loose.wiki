@@ -7,6 +7,7 @@
 
 ### Users
 * `GET /api/users` - returns user info, for messages and finding users
+* `GET /api/users/:user_id` - returns info for a single user
 * `POST /api/users` - create a new user
 
 ### session
