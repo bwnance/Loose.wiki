@@ -21,8 +21,8 @@
 |-------------------|---------|-----------------------|
 | id                | integer | primary key, not null |
 | sender_id         | integer | indexed, not null     |
-| channel_id        | integer | indexed, not null     |
-| channel_type      | string  | not null              |
+| messageable_id        | integer | indexed, not null     |
+| messageable_type      | string  | not null              |
 | parent_message_id | integer | indexed               |
 | body              | text    | not null              |
 | created_at        | datetime| not null              |
